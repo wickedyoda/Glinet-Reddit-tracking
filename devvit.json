@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "wickedyoda-friday",
+  "name": "glinet-tracking",
   "server": {
     "dir": "dist/server",
     "entry": "index.cjs"

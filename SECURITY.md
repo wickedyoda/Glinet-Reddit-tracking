@@ -13,7 +13,7 @@ within a few days.
 
 ## Scope
 
-This repository is the Devvit app `wickedyoda-friday`, which syncs the
+This repository is the Devvit app `glinet-tracking`, which syncs the
 r/GlInet wiki from `github.com/wickedyoda/glinet-wiki`. It holds no Reddit
 API secrets: the Devvit CLI auth token lives only on the operator's machine
 (`~/.devvit`, never committed).
