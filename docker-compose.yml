@@ -1,0 +1,9 @@
+services:
+  devvit:
+    build: .
+    working_dir: /app
+    volumes:
+      # Devvit CLI auth token (created by `npx devvit login` or the create-devvit scaffold).
+      - ${HOME}/.devvit:/root/.devvit
+    # Default action: build + lint + typecheck + upload a new app version.
+    command: ["npm", "run", "deploy"]
