@@ -1,4 +1,4 @@
-# Devvit CLI container for the wickedyoda-friday app.
+# Devvit CLI container for the glinet-tracking app.
 # Build:  docker compose build
 # Run:    docker compose run --rm devvit npx devvit publish --bump patch
 FROM node:24-bookworm-slim

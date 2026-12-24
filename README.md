@@ -1,4 +1,6 @@
-# wickedyoda-friday — r/GlInet wiki sync (Devvit app)
+# Glinet-Reddit-tracking — r/GlInet wiki sync (Devvit app)
+
+Repo: `Glinet-Reddit-tracking` · Devvit app: `glinet-tracking`
 
 A small [Devvit](https://developers.reddit.com/) app that keeps the **r/GlInet wiki**
 in sync with [github.com/wickedyoda/glinet-wiki](https://github.com/wickedyoda/glinet-wiki).
@@ -35,7 +37,7 @@ writes the same file).
 docker compose build
 
 # 1) try it on a small test subreddit (playtest needs <200 members;
-#    without a name it uses dev.subreddit or creates r/wickedyoda-friday_dev)
+#    without a name it uses dev.subreddit or creates r/glinet-tracking_dev)
 docker compose run --rm devvit npx devvit playtest
 
 # 2) submit the app for review (unlisted by default, which is fine)
@@ -93,7 +95,7 @@ Dockerfile / docker-compose.yml
 
 ## Notes
 
-- The app name in `devvit.json` (`wickedyoda-friday`) must match the app registered
+- The app name in `devvit.json` (`glinet-tracking`) must match the app registered
   on developers.reddit.com; the Devvit project token that links them is not stored here.
 - Installing on r/GlInet requires a moderator with the `wiki` permission to install
   the published app (`devvit install GlInet`).
