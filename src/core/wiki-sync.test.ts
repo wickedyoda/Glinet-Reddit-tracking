@@ -6,9 +6,9 @@ void test('pageNameFor maps index.md to the wiki home page', () => {
   assert.equal(pageNameFor('index.md'), 'index');
 });
 
-void test('pageNameFor nests topic pages under index/', () => {
-  assert.equal(pageNameFor('getting-started.md'), 'index/getting-started');
-  assert.equal(pageNameFor('dns-adguard.md'), 'index/dns-adguard');
+void test('pageNameFor nests topic pages under index/pages/', () => {
+  assert.equal(pageNameFor('getting-started.md'), 'index/pages/getting-started');
+  assert.equal(pageNameFor('dns-adguard.md'), 'index/pages/dns-adguard');
 });
 
 void test('formatSummary reports counts and wiki version', () => {
