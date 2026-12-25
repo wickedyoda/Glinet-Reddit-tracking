@@ -17,10 +17,10 @@ export type SyncSummary = {
   failed: string[];
 };
 
-/** Map an export file name to its wiki page name: index.md -> index, x.md -> index/x */
+/** Map an export file name to its wiki page name: index.md -> index, x.md -> index/pages/x */
 export function pageNameFor(fileName: string): string {
   if (fileName === 'index.md') return 'index';
-  return `index/${fileName.replace(/\.md$/, '')}`;
+  return `index/pages/${fileName.replace(/\.md$/, '')}`;
 }
 
 /** Human-readable toast line for a sync run. */

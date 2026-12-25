@@ -9,7 +9,7 @@
     "items": [
       {
         "label": "Sync wiki from GitHub",
-        "description": "Pull the r/GlInet wiki pages from github.com/wickedyoda/glinet-wiki into this subreddit's wiki.",
+        "description": "Pull the r/glinet wiki pages from github.com/wickedyoda/glinet-wiki into this subreddit's wiki.",
         "location": "post",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/sync-wiki"
