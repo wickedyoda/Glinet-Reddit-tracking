@@ -58,6 +58,25 @@ docker compose run --rm devvit npx devvit publish --bump patch
 `docker-compose.yml` mounts `${HOME}/.devvit` into the container for the CLI auth
 token — that file is a credential and is never part of this repo.
 
+## Container image (GHCR)
+
+On a push to `main`, after **every** check on the commit passes (`verify`,
+`npm-audit`, `gitleaks`, `CodeQL`, `Scorecard`), CI builds the Docker image,
+scans it with Trivy (HIGH/CRITICAL results go to code scanning; unfixed CRITICAL
+findings fail the job) and pushes it to GitHub Container Registry:
+
+- `ghcr.io/wickedyoda/glinet-reddit-tracking:latest`
+- `ghcr.io/wickedyoda/glinet-reddit-tracking:sha-<full commit sha>`
+
+```bash
+docker pull ghcr.io/wickedyoda/glinet-reddit-tracking:latest
+docker run --rm -v ~/.devvit:/root/.devvit ghcr.io/wickedyoda/glinet-reddit-tracking:latest \
+  npx devvit list apps
+# run a publish from a checkout mounted at /app
+docker run --rm -v ~/.devvit:/root/.devvit -v "$PWD:/app" -w /app \
+  --entrypoint npx ghcr.io/wickedyoda/glinet-reddit-tracking:latest devvit publish --bump patch
+```
+
 ## Without Docker (local dev)
 
 Node 24 is required (`npm run test:unit` uses `--experimental-strip-types`).

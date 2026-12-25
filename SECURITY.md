@@ -29,3 +29,6 @@ Every pull request and push to `main` runs:
 - dependency review on pull requests (`dependency-review`)
 - OpenSSF Scorecard on pushes to `main` and weekly (`Scorecard`)
 - Dependabot for npm and GitHub Actions
+- on `main`: `build-image` waits for every check on the commit, builds the
+  Docker image, scans it with Trivy (SARIF to code scanning; fails on unfixed
+  CRITICAL), and only then pushes to `ghcr.io/wickedyoda/glinet-reddit-tracking`
