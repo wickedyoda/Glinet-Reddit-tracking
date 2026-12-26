@@ -1,0 +1,50 @@
+# Trivy ignore list for the container image scan (build-image job).
+#
+# All entries below are vulnerabilities inside the npm CLI's own vendored
+# dependencies shipped by the base image node:24-bookworm-slim. They are NOT
+# project dependencies: they live under /usr/local/lib/node_modules/npm/
+# node_modules and are only exercised by npm's own tooling (npx/npm run),
+# never by the Devvit app or its bundle.
+#
+# Checked 2026-12-26: the newest base image (node:24-bookworm-slim,
+# sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202)
+# ships npm 11.21.3 with these versions, and npm@latest (12.2.3) still
+# bundles the same tar/minimatch/glob/postcss-selector-parser versions.
+# Every entry expires 2027-03-31: after that Trivy reports them again so the
+# suppression is re-checked against npm releases (and removed once fixed).
+
+# npm bundled tar 7.5.22 (fixed in 7.5.24 / 8.0.x)
+CVE-2026-140118 exp:2027-03-31
+CVE-2026-140119 exp:2027-03-31
+CVE-2026-140229 exp:2027-03-31
+CVE-2026-140230 exp:2027-03-31
+CVE-2026-140231 exp:2027-03-31
+CVE-2026-140234 exp:2027-03-31
+CVE-2026-140235 exp:2027-03-31
+CVE-2026-140236 exp:2027-03-31
+CVE-2026-140237 exp:2027-03-31
+CVE-2026-140238 exp:2027-03-31
+CVE-2026-140239 exp:2027-03-31
+CVE-2026-140240 exp:2027-03-31
+CVE-2026-140241 exp:2027-03-31
+CVE-2026-140242 exp:2027-03-31
+CVE-2026-140244 exp:2027-03-31
+CVE-2026-140245 exp:2027-03-31
+CVE-2026-140246 exp:2027-03-31
+CVE-2026-140247 exp:2027-03-31
+CVE-2026-140248 exp:2027-03-31
+CVE-2026-140249 exp:2027-03-31
+CVE-2026-140250 exp:2027-03-31
+CVE-2026-140251 exp:2027-03-31
+CVE-2026-140252 exp:2027-03-31
+
+# npm bundled postcss-selector-parser 7.1.6 (fixed in 7.1.8)
+CVE-2026-144684 exp:2027-03-31
+
+# npm bundled minimatch 10.2.5 (fixed in 11.0.8)
+CVE-2026-118764 exp:2027-03-31
+CVE-2026-140006 exp:2027-03-31
+
+# npm bundled glob 13.0.6 (fixed in 14.0.6)
+CVE-2026-118773 exp:2027-03-31
+CVE-2026-137196 exp:2027-03-31
